@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es-SV">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importar un carro a El Salvador — Calculadora</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#101828;
+    --ink-2:#475467;
+    --ink-3:#98a2b3;
+    --line:#e4e7ec;
+    --accent:#0d6e6e;
+    --accent-soft:#e6f4f3;
+    --danger:#b42318;
+    --danger-soft:#fef3f2;
+    --warn:#b54708;
+    --warn-soft:#fffaeb;
+    --ok:#067647;
+    --ok-soft:#ecfdf3;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px}
+
+  header.hero{margin-bottom:22px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+  .sub{color:var(--ink-2);max-width:70ch;margin:0}
+  .sub b{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card + .card{margin-top:16px}
+  .card-h{padding:16px 18px 0}
+  .card-h h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0}
+  .card-b{padding:14px 18px 18px}
+
+  .field{padding:12px 0;border-top:1px solid var(--line)}
+  .field:first-child{border-top:0;padding-top:4px}
+  .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+  .lbl{font-weight:600;color:var(--ink)}
+  .lbl small{display:block;font-weight:400;color:var(--ink-3);font-size:12px;margin-top:1px}
+  .val{font:600 15px/1 var(--mono);color:var(--accent);white-space:nowrap}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--accent);box-shadow:0 1px 4px rgba(16,24,40,.25);transition:transform .12s;
+  }
+  input[type=range]::-webkit-slider-thumb:active{transform:scale(1.12)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--accent);box-shadow:0 1px 4px rgba(16,24,40,.25)}
+
+  .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;border:0;background:transparent;padding:9px 8px;border-radius:7px;font:600 13px/1 inherit;color:var(--ink-2);
+    cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.14)}
+
+  select{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+    font:500 14px/1.4 inherit;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23667085' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+  }
+
+  .check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+  .check:first-child{border-top:0}
+  .check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:0 0 20px;margin-top:1px;
+    border:1.5px solid #cfd4dc;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s}
+  .check input:checked{background:var(--accent);border-color:var(--accent)}
+  .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .check .txt{font-weight:600}
+  .check .txt small{display:block;font-weight:400;color:var(--ink-3);font-size:12px;line-height:1.4;margin-top:2px}
+
+  /* RESULTADOS */
+  .total-card{background:linear-gradient(160deg,#0d6e6e,#0a5555);color:#fff;border:0}
+  .total-card .card-b{padding:20px}
+  .total-card .cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.78}
+  .big{font:700 clamp(34px,5vw,46px)/1 var(--mono);letter-spacing:-.03em;margin:8px 0 4px}
+  .big small{font-size:.42em;font-weight:600;opacity:.8;margin-left:4px}
+  .total-card .note{font-size:13px;opacity:.85;margin:0}
+  .pct{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.12);font-size:13.5px;line-height:1.45}
+  .pct b{font-family:var(--mono)}
+
+  table.bk{width:100%;border-collapse:collapse;font-size:14px}
+  table.bk td{padding:9px 0;border-bottom:1px dashed var(--line)}
+  table.bk tr:last-child td{border-bottom:0}
+  table.bk td:first-child{color:var(--ink-2)}
+  table.bk td:last-child{text-align:right;font:600 14px/1 var(--mono);white-space:nowrap}
+  table.bk tr.zero td:last-child{color:var(--ink-3);font-weight:500}
+  table.bk tr.sum td{border-top:2px solid var(--line);border-bottom:0;padding-top:12px}
+  table.bk tr.sum td{color:var(--ink);font-weight:700}
+  table.bk tr.sum td:last-child{font-size:16px}
+
+  .bar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0 10px;background:var(--line)}
+  .bar span{height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;letter-spacing:.02em}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)}
+  .badge.bad{background:var(--danger-soft);color:var(--danger)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+
+  .tip{border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.45;margin-top:12px;border:1px solid}
+  .tip.warn{background:var(--warn-soft);border-color:#fedf89;color:#7a2e0e}
+  .tip.bad{background:var(--danger-soft);border-color:#fecdca;color:#7a271a}
+  .tip.ok{background:var(--ok-soft);border-color:#abefc6;color:#054f31}
+  .tip b{font-weight:700}
+
+  .actions{display:flex;gap:10px;margin-top:16px}
+  button.act{
+    flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font:600 14px/1 inherit;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  button.act:hover{border-color:var(--accent);color:var(--accent)}
+  button.act.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.act.primary:hover{background:#0a5555;color:#fff}
+
+  .fine{font-size:12px;color:var(--ink-3);line-height:1.55;margin-top:18px}
+  .fine b{color:var(--ink-2)}
+
+  .sticky{position:sticky;top:18px}
+  @media (max-width:900px){.sticky{position:static}}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+    padding:11px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:9;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Houston → Acajutla · Toyota Corolla 2019</div>
+    <h1>¿Cuánto cuesta ponerlo legal en El Salvador?</h1>
+    <p class="sub">Movés las barras y ves el <b>costo total de verdad</b>: flete, seguro, agente, DAI, IVA y matrícula. El flete es la mitad de la cuenta; los impuestos son la otra.</p>
+  </header>
+
+  <div class="grid">
+    <!-- CONTROLES -->
+    <div>
+      <section class="card">
+        <div class="card-h"><h2>1 · El carro</h2></div>
+        <div class="card-b">
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Año del carro <small>La ley deja entrar máximo 8 años de fabricación</small></div>
+              <div class="val" id="ageVal">2019</div>
+            </div>
+            <input type="range" id="year" min="2010" max="2026" step="1" value="2019">
+            <div id="ageBadge" style="margin-top:8px"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Valor en aduana <small>Lo que Aduana dice que vale, no lo que pagaste</small></div>
+              <div class="val" id="valVal">$11,000</div>
+            </div>
+            <input type="range" id="value" min="4000" max="30000" step="250" value="11000">
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Tipo de vehículo <small>Define la tasa de DAI</small></div>
+            </div>
+            <select id="cat">
+              <option value="25" selected>Sedán hasta 2,000 cc — DAI 25%</option>
+              <option value="30">Más de 2,000 cc / SUV grande — DAI 30%</option>
+              <option value="5">Pick-up liviana — DAI 5%</option>
+              <option value="0">Híbrido o eléctrico — DAI 0% (máx. 7 años)</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>2 · El envío</h2></div>
+        <div class="card-b">
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Método <small>RoRo entra manejado al barco; contenedor va cerrado</small></div>
+            </div>
+            <div class="seg" id="method">
+              <button data-m="roro" aria-pressed="true">RoRo</button>
+              <button data-m="cont" aria-pressed="false">Contenedor 20'</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Flete marítimo <small>Houston → Acajutla · 16 a 31 días</small></div>
+              <div class="val" id="freightVal">$1,800</div>
+            </div>
+            <input type="range" id="freight" min="800" max="4200" step="50" value="1800">
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Seguro marítimo <small>Recomendado: 1–2% del valor</small></div>
+              <div class="val" id="insVal">$200</div>
+            </div>
+            <input type="range" id="ins" min="0" max="600" step="10" value="200">
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <div class="lbl">Agente aduanal + puerto <small>Si no lo hace él mismo: hasta 2 carros usados entran sin agente</small></div>
+              <div class="val" id="agentVal">$350</div>
+            </div>
+            <input type="range" id="agent" min="0" max="800" step="10" value="350">
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>3 · Beneficios que cambian todo</h2></div>
+        <div class="card-b">
+          <label class="check">
+            <input type="checkbox" id="cafta">
+            <span class="txt">Certificado de origen CAFTA-DR
+              <small>Si el carro es de origen EE.UU. y trae la prueba, el DAI baja a 0%. El IVA y la matrícula se siguen pagando.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="menaje">
+            <span class="txt">Mudanza (menaje de casa)
+              <small>Si tu hermano regresa a vivir a El Salvador: hasta 2 carros libres de impuestos. Exige el carro a su nombre 6 meses antes y no venderlo en 1 año.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="sticky">
+      <section class="card total-card">
+        <div class="card-b">
+          <div class="cap">Te cuesta ponerlo en la calle, encima del carro</div>
+          <div class="big" id="totalExtra">$0<small>USD</small></div>
+          <p class="note" id="totalAll">Total con el carro incluido: $0</p>
+          <div class="pct" id="pctNote"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>Desglose</h2></div>
+        <div class="card-b">
+          <table class="bk">
+            <tr><td>Flete marítimo</td><td id="rFreight">$0</td></tr>
+            <tr><td>Seguro</td><td id="rIns">$0</td></tr>
+            <tr><td>Agente + puerto</td><td id="rAgent">$0</td></tr>
+            <tr><td>DAI <span id="daiRate" style="color:var(--ink-3)"></span></td><td id="rDai">$0</td></tr>
+            <tr><td>IVA 13%</td><td id="rIva">$0</td></tr>
+            <tr><td>Primera matrícula 4%</td><td id="rReg">$0</td></tr>
+            <tr class="sum"><td>Total encima del carro</td><td id="rTotal">$0</td></tr>
+          </table>
+
+          <div class="bar" id="bar"></div>
+          <div class="legend" id="legend"></div>
+
+          <div id="tipBox"></div>
+
+          <div class="actions">
+            <button class="act primary" id="copyBtn">Copiar resumen</button>
+            <button class="act" id="resetBtn">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="fine">
+        <b>Cómo se calcula:</b> CIF = valor + flete + seguro. El DAI se aplica sobre el CIF; el IVA 13% sobre CIF + DAI; la matrícula 4% sobre el CIF. Aduana usa su <b>valor de referencia</b>, no el precio pagado.<br>
+        <b>Fuentes:</b> tarifas de navieras y agentes aduanales 2026 (RoRo, contenedor 20', tasas DAI/IVA/matrícula). Son estimados para negociar, no una cotización.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Resumen copiado</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const CUR = new Date().getFullYear();
+  const MAX_YEARS = 8;
+
+  const el = {
+    year:$('year'), value:$('value'), cat:$('cat'), freight:$('freight'), ins:$('ins'), agent:$('agent'),
+    cafta:$('cafta'), menaje:$('menaje'),
+    ageVal:$('ageVal'), ageBadge:$('ageBadge'), valVal:$('valVal'),
+    freightVal:$('freightVal'), insVal:$('insVal'), agentVal:$('agentVal'),
+    totalExtra:$('totalExtra'), totalAll:$('totalAll'), pctNote:$('pctNote'),
+    rFreight:$('rFreight'), rIns:$('rIns'), rAgent:$('rAgent'),
+    rDai:$('rDai'), rIva:$('rIva'), rReg:$('rReg'), rTotal:$('rTotal'),
+    daiRate:$('daiRate'), bar:$('bar'), legend:$('legend'), tipBox:$('tipBox')
+  };
+
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  let method = 'roro';
+
+  const COLORS = {
+    freight:'#0d6e6e', ins:'#2f9e9e', agent:'#7cc4c4',
+    dai:'#d97706', iva:'#f59e0b', reg:'#fbbf24'
+  };
+
+  // Flete sugerido por método (solo se aplica al cambiar método con el botón)
+  const FREIGHT_PRESET = { roro:1800, cont:3450 };
+
+  function setPressed(container, key, attr){
+    [...container.querySelectorAll('button')].forEach(b=>{
+      b.setAttribute('aria-pressed', b.dataset[attr]===key ? 'true':'false');
+    });
+  }
+
+  $('method').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    method = b.dataset.m;
+    setPressed($('method'), method, 'm');
+    el.freight.value = FREIGHT_PRESET[method];
+    render();
+  });
+
+  ['input','change'].forEach(ev=>{
+    [el.year, el.value, el.cat, el.freight, el.ins, el.agent, el.cafta, el.menaje]
+      .forEach(node => node.addEventListener(ev, render));
+  });
+
+  function calc(){
+    const value   = +el.value.value;
+    const freight = +el.freight.value;
+    const ins     = +el.ins.value;
+    const agent   = +el.agent.value;
+    const year    = +el.year.value;
+    const menaje  = el.menaje.checked;
+    const cafta   = el.cafta.checked;
+
+    let daiRate = +el.cat.value / 100;
+    if(cafta) daiRate = 0;
+    if(menaje) daiRate = 0;
+
+    const cif = value + freight + ins;
+    const dai = cif * daiRate;
+    const iva = menaje ? 0 : (cif + dai) * 0.13;
+    const reg = menaje ? 0 : cif * 0.04;
+
+    const extras = freight + ins + agent;
+    const taxes  = dai + iva + reg;
+    const totalExtra = extras + taxes;
+    const totalAll = value + totalExtra;
+
+    return {value, freight, ins, agent, year, menaje, cafta, daiRate, cif, dai, iva, reg, extras, taxes, totalExtra, totalAll};
+  }
+
+  function render(){
+    const c = calc();
+
+    // etiquetas de sliders
+    el.ageVal.textContent = c.year;
+    el.valVal.textContent = money(c.value);
+    el.freightVal.textContent = money(c.freight);
+    el.insVal.textContent = money(c.ins);
+    el.agentVal.textContent = money(c.agent);
+
+    // edad / elegibilidad
+    const age = CUR - c.year;
+    const isHybrid = el.cat.value === '0';
+    const limit = isHybrid ? 7 : MAX_YEARS;
+    if(age <= limit){
+      el.ageBadge.innerHTML = `<span class="badge ok">✓ Entra · ${age} año${age===1?'':'s'} de fabricación (máx. ${limit})</span>`;
+    }else{
+      el.ageBadge.innerHTML = `<span class="badge bad">✕ No entra · ${age} años, el límite es ${limit}</span>`;
+    }
+
+    // resultados
+    el.totalExtra.innerHTML = money(c.totalExtra) + '<small>USD</small>';
+    el.totalAll.textContent = 'Total con el carro incluido: ' + money(c.totalAll);
+    el.pctNote.innerHTML = `Ese sobrecosto es <b>${Math.round(c.totalExtra / c.value * 100)}%</b> del valor del carro.`;
+
+    el.rFreight.textContent = money(c.freight);
+    el.rIns.textContent = money(c.ins);
+    el.rAgent.textContent = money(c.agent);
+    el.rDai.textContent = money(c.dai);
+    el.rIva.textContent = money(c.iva);
+    el.rReg.textContent = money(c.reg);
+    el.rTotal.textContent = money(c.totalExtra);
+    el.daiRate.textContent = c.menaje ? '(exento)' : '(' + Math.round(c.daiRate*100) + '%)';
+
+    // barra proporcional a lo que pagás encima del carro
+    const parts = [
+      ['freight','Flete', c.freight],
+      ['ins','Seguro', c.ins],
+      ['agent','Agente', c.agent],
+      ['dai','DAI', c.dai],
+      ['iva','IVA', c.iva],
+      ['reg','Matrícula', c.reg]
+    ].filter(p => p[2] > 0.5);
+
+    const sum = parts.reduce((a,p)=>a+p[2],0) || 1;
+    el.bar.innerHTML = parts.map(p => `<span style="width:${(p[2]/sum*100).toFixed(2)}%;background:${COLORS[p[0]]}"></span>`).join('');
+    el.legend.innerHTML = parts.map(p => `<span><i style="background:${COLORS[p[0]]}"></i>${p[1]} ${money(p[2])}</span>`).join('');
+
+    // avisos
+    let tips = '';
+    if(c.menaje){
+      tips += `<div class="tip ok"><b>Menaje de casa activo.</b> Todo entra exento, pero el carro tiene que estar a nombre de tu hermano <b>6 meses antes</b> de la importación y no se puede vender durante <b>1 año</b>. El límite de 8 años se sigue aplicando.</div>`;
+    }
+    if(age > limit){
+      tips += `<div class="tip bad"><b>Este año ya no se puede importar.</b> El límite es ${limit} años de fabricación${isHybrid?' para híbridos/eléctricos':''}. En ${CUR}, el modelo más viejo que entra es ${CUR-limit}.</div>`;
+    }
+    if(!c.menaje && age >= limit){
+      tips += `<div class="tip warn"><b>Se le acaba el tiempo.</b> Con ${age} años está justo en el borde: en ${CUR+1} ya no entra.</div>`;
+    }
+    if(c.cafta && !c.menaje){
+      tips += `<div class="tip warn"><b>CAFTA-DR quitó el DAI, no el IVA.</b> El IVA 13% ($ ${Math.round(c.iva).toLocaleString('en-US')}) y la matrícula se pagan igual. Y hay que conseguir el certificado de origen: casi ningún usado lo tiene.</div>`;
+    }
+    if(!c.cafta && !c.menaje){
+      tips += `<div class="tip warn"><b>Aduana no usa tu precio.</b> Valora el Corolla por su tabla de referencia. Si declarás menos, te lo ajustan y podés caer en multa.</div>`;
+    }
+    el.tipBox.innerHTML = tips;
+  }
+
+  // copiar resumen
+  $('copyBtn').addEventListener('click', ()=>{
+    const c = calc();
+    const txt =
+`Importar un carro a El Salvador — Houston → Acajutla
+Carro: modelo ${c.year} · valor en aduana ${money(c.value)}
+Método: ${method === 'roro' ? 'RoRo' : "Contenedor 20'"}
+
+Flete marítimo:        ${money(c.freight)}
+Seguro:                ${money(c.ins)}
+Agente + puerto:       ${money(c.agent)}
+DAI ${Math.round(c.daiRate*100)}%:              ${money(c.dai)}
+IVA 13%:               ${money(c.iva)}
+Primera matrícula 4%:  ${money(c.reg)}
+-----------------------------------
+Total encima del carro: ${money(c.totalExtra)}
+Total con el carro:     ${money(c.totalAll)}
+
+Estimado. Aduana usa su propio valor de referencia. No es una cotización.`;
+
+    navigator.clipboard.writeText(txt).then(()=>{
+      const t = $('toast');
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1600);
+    });
+  });
+
+  $('resetBtn').addEventListener('click', ()=>{
+    el.year.value = 2019; el.value.value = 11000; el.cat.value = '25';
+    method = 'roro'; setPressed($('method'),'roro','m');
+    el.freight.value = FREIGHT_PRESET.roro; el.ins.value = 200; el.agent.value = 350;
+    el.cafta.checked = false; el.menaje.checked = false;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
